@@ -56,7 +56,7 @@ header { position: relative; border-bottom: 1px solid var(--line); background: v
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 28px 28px; mask-image: linear-gradient(90deg, transparent 0%, #000 60%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%); }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-.head { position: relative; padding: 24px 0 20px; display: grid; gap: 12px; }
+.head { position: relative; padding-top: 24px; padding-bottom: 0; display: grid; gap: 12px; }
 .titlebar { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-start; justify-content: space-between; }
 h1 { font-family: var(--serif-zh); font-weight: 700; font-size: clamp(26px, 4vw, 36px); margin: 0; letter-spacing: .02em; text-wrap: balance; line-height: 1.2; }
 h1:lang(ja) { font-family: var(--serif-ja); } h1:lang(ko) { font-family: var(--serif-ko); } h1:lang(en) { font-family: var(--serif-en); letter-spacing: 0; }
@@ -138,6 +138,81 @@ footer p { margin: 0; max-width: 90ch; }
 footer a { color: var(--accent); }
 @media (max-width: 420px) { .cards { grid-template-columns: 1fr; } .wrap { padding: 0 16px; } .langpick { width: 100%; } .langpick label { flex: 1; } .langpick select { min-width: 0; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#practice .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+#practice .settings { display: grid; gap: 12px; margin-bottom: 14px; }
+#practice .srow { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+#practice .srow label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+#practice select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 14px; }
+#practice .swap { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+#practice .toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+#practice .toggles label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+#practice .toggles input { accent-color: var(--accent); }
+#practice .btn { border: 1px solid var(--ink); background: var(--ink); color: var(--bg); border-radius: 8px; padding: 9px 16px; cursor: pointer; font-weight: 500; }
+#practice .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+#practice .btn:disabled { opacity: .4; cursor: not-allowed; }
+#practice .pool { font-size: 13px; color: var(--muted); }
+#practice .stones { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; min-height: 14px; }
+#practice .stones i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted); display: inline-block; }
+#practice .stones i.ok { background: var(--ink); border-color: var(--ink); }
+#practice .stones i.no { background: var(--surface); border-color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad-soft); }
+#practice .stones i.cur { border-color: var(--accent); border-width: 2.5px; }
+#practice .q { display: grid; gap: 14px; }
+#practice .qhead { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+#practice .prompt { text-align: center; padding: 18px 8px 8px; }
+#practice .prompt .t { font-size: clamp(30px, 7vw, 44px); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+#practice .prompt .t:lang(en) { font-size: clamp(24px, 5vw, 32px); }
+#practice .prompt .r { color: var(--muted); font-style: italic; margin-top: 4px; min-height: 1.4em; }
+#practice .prompt .ask { font-size: 13px; color: var(--muted); margin-top: 8px; }
+#practice .sp { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: inline-grid; place-items: center; vertical-align: middle; color: var(--ink); padding: 0; }
+#practice .sp:hover { border-color: var(--accent); color: var(--accent); }
+#practice .sp svg { width: 16px; height: 16px; }
+#practice .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#practice .opt { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 14px; cursor: pointer; display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; min-height: 62px; }
+#practice .opt:hover:not(:disabled) { border-color: var(--accent); }
+#practice .opt .k { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; text-align: center; line-height: 18px; height: 20px; }
+#practice .opt .a { font-size: 17px; overflow-wrap: anywhere; }
+#practice .opt .ar { display: block; font-size: 12.5px; color: var(--muted); font-style: italic; }
+#practice .opt.right { border-color: var(--good); background: var(--good-soft); }
+#practice .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+#practice .opt:disabled { cursor: default; }
+#practice .card-back { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; }
+#practice .ans { display: flex; gap: 10px; align-items: center; justify-content: center; text-align: center; }
+#practice .ans .t { font-size: 26px; font-weight: 700; }
+#practice .ans .r { color: var(--muted); font-style: italic; font-size: 14px; }
+#practice .def { font-size: 14px; margin: 0; }
+#practice .others { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+#practice .others b { font-weight: 500; color: var(--ink); }
+#practice .verdict { text-align: center; font-weight: 600; }
+#practice .verdict.ok { color: var(--good); }
+#practice .verdict.no { color: var(--bad); }
+#practice .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#practice .btn.good { background: var(--good); border-color: var(--good); color: #fff; }
+#practice .btn.bad { background: var(--surface); border-color: var(--bad); color: var(--bad); }
+#practice .hint { text-align: center; font-size: 12px; color: var(--muted); }
+#practice .result { display: grid; gap: 14px; text-align: center; }
+#practice .score { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#practice .wl { text-align: left; display: grid; gap: 6px; }
+#practice .wl div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+#practice .mastery { display: grid; gap: 6px; margin-top: 14px; }
+#practice .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; display: flex; }
+#practice .bar span { display: block; height: 100%; }
+#practice .bar .m { background: var(--ink); }
+#practice .bar .l { background: var(--accent); }
+#practice .mleg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+#practice .mleg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+#practice .tips { margin-top: 18px; font-size: 13px; color: var(--muted); }
+#practice .tips ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+@media (max-width: 480px) { #practice .opts { grid-template-columns: 1fr; } }
+:root { --good: #1f7a4d; --good-soft: #e2f2e9; --bad: #b3261e; --bad-soft: #fbe7e5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --good: #6fd19c; --good-soft: #17352a; --bad: #f08a80; --bad-soft: #3c1f1d; } }
+:root[data-theme="dark"] { --good: #6fd19c; --good-soft: #17352a; --bad: #f08a80; --bad-soft: #3c1f1d; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 4px; }
+.tab { border: 0; background: none; padding: 8px 14px; cursor: pointer; font-size: 15px; color: var(--muted); border-bottom: 2.5px solid transparent; margin-bottom: -1px; text-decoration: none; }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.tab .sub2 { display: inline; margin-left: 5px; font-size: 11px; }
+#practice .pwrap { max-width: 780px; margin: 0 auto; padding: 18px 20px 40px; }
+#practice .prompt .t { font-family: var(--serif-zh); } #practice .prompt .t:lang(ja) { font-family: var(--serif-ja); } #practice .prompt .t:lang(ko) { font-family: var(--serif-ko); } #practice .prompt .t:lang(en) { font-family: var(--serif-en); }
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -145,7 +220,7 @@ footer a { color: var(--accent); }
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap head">
     <div class="titlebar">
-      <div><h1 id="title"></h1><a class="practice" id="practiceLink" href="practice.html"></a></div>
+      <div><h1 id="title"></h1></div>
       <div class="langpick">
         <label><span id="lblP"></span><select id="selP"></select></label>
         <label><span id="lblS"></span><select id="selS"></select></label>
@@ -154,9 +229,11 @@ footer a { color: var(--accent); }
     <p class="sub" id="subtitle"></p>
     <div class="stats" id="stats"></div>
     <div class="legend" id="legend"></div>
+    <nav class="tabs" id="tabs"></nav>
   </div>
 </header>
 
+<div id="glossary">
 <div class="controls">
   <div class="wrap">
     <div class="row">
@@ -173,6 +250,33 @@ footer a { color: var(--accent); }
   <p class="count" id="count"></p>
   <div class="cards" id="cards"></div>
 </div></main>
+</div>
+<section id="practice" hidden><div class="pwrap">
+<section class="panel settings" aria-label="settings">
+    <div class="srow">
+            <label><span id="p-lFrom"></span><select id="p-from"></select></label>
+      <button class="swap" id="p-swap" type="button" aria-label="swap">⇄</button>
+      <label><span id="p-lTo"></span><select id="p-to"></select></label>
+      <label><span id="p-lMode"></span><select id="p-mode"></select></label>
+    </div>
+    <div class="srow">
+      <label><span id="p-lGroup"></span><select id="p-group"></select></label>
+      <label><span id="p-lCat"></span><select id="p-cat"></select></label>
+      <label><span id="p-lN"></span><select id="p-n"><option>10</option><option selected>20</option><option>30</option><option value="999">∞</option></select></label>
+      <button class="btn" id="p-start" type="button"></button>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="p-optRom" checked><span id="p-tRom"></span></label>
+      <label><input type="checkbox" id="p-optAuto" checked><span id="p-tAuto"></span></label>
+      <label><input type="checkbox" id="p-optWrong"><span id="p-tWrong"></span></label>
+    </div>
+    <div class="pool" id="p-pool"></div>
+  </section>
+
+  <section class="panel" id="p-stage" aria-live="polite"></section>
+
+  <section class="tips" id="p-tips"></section>
+</div></section>
 
 <footer><div class="wrap" id="footer"></div></footer>
 
@@ -197,7 +301,7 @@ footer a { color: var(--accent); }
   // ---------- interface text ----------
   const T = {
     zh: {
-      title: '围棋四语术语库', practice: '练习记忆 →', primary: '主语言', secondary: '副语言', none: '不显示',
+      title: '围棋四语术语库', tabG: '术语库', tabP: '练习', primary: '主语言', secondary: '副语言', none: '不显示',
       lname: { zh: '中文', ja: '日语', ko: '韩语', en: '英语' }, code: { zh: '中', ja: '日', ko: '韩', en: '英' },
       subtitle: '中文、日语、韩语、英语对照，每个词附拼音、罗马字和朗读按钮。分两部分：四语都有直接对应的核心术语，以及中文常用围棋说法及其英文译法。',
       stats: (a, c, z, f, n) => `<span><b>${a}</b> 条</span><span><b>${c}</b> 核心术语</span><span><b>${z}</b> 中文常用表达</span><span><b>${f}</b> 条四语齐全</span><span><b>${n}</b> 条英文为本库意译</span>`,
@@ -216,7 +320,7 @@ footer a { color: var(--accent); }
       ],
     },
     ja: {
-      title: '囲碁四か国語用語集', practice: '暗記トレーニング →', primary: 'メイン言語', secondary: 'サブ言語', none: '表示しない',
+      title: '囲碁四か国語用語集', tabG: '用語集', tabP: '練習', primary: 'メイン言語', secondary: 'サブ言語', none: '表示しない',
       lname: { zh: '中国語', ja: '日本語', ko: '韓国語', en: '英語' }, code: { zh: '中', ja: '日', ko: '韓', en: '英' },
       subtitle: '中国語・日本語・韓国語・英語の対照表。各語にピンイン、ローマ字と読み上げボタン付き。四言語に直接対応する基本用語と、中国語でよく使う囲碁表現とその英訳の二部構成。',
       stats: (a, c, z, f, n) => `<span><b>${a}</b> 語</span><span><b>${c}</b> 基本用語</span><span><b>${z}</b> 中国語の常用表現</span><span><b>${f}</b> 語が四言語そろい</span><span><b>${n}</b> 語は本用語集による英訳</span>`,
@@ -235,7 +339,7 @@ footer a { color: var(--accent); }
       ],
     },
     ko: {
-      title: '바둑 4개 국어 용어 사전', practice: '외우기 연습 →', primary: '주 언어', secondary: '보조 언어', none: '표시 안 함',
+      title: '바둑 4개 국어 용어 사전', tabG: '용어 사전', tabP: '연습', primary: '주 언어', secondary: '보조 언어', none: '표시 안 함',
       lname: { zh: '중국어', ja: '일본어', ko: '한국어', en: '영어' }, code: { zh: '중', ja: '일', ko: '한', en: '영' },
       subtitle: '중국어·일본어·한국어·영어 대조. 각 용어에 병음, 로마자 표기와 읽기 버튼이 있습니다. 네 언어가 직접 대응하는 핵심 용어와, 중국어에서 자주 쓰는 바둑 표현 및 영어 번역의 두 부분으로 되어 있습니다.',
       stats: (a, c, z, f, n) => `<span><b>${a}</b>개 항목</span><span><b>${c}</b> 핵심 용어</span><span><b>${z}</b> 중국어 상용 표현</span><span><b>${f}</b>개 4개 국어 완비</span><span><b>${n}</b>개 영어는 본 사전 번역</span>`,
@@ -254,7 +358,7 @@ footer a { color: var(--accent); }
       ],
     },
     en: {
-      title: 'Four-Language Go Glossary', practice: 'Practice →', primary: 'Main language', secondary: 'Second language', none: 'None',
+      title: 'Four-Language Go Glossary', tabG: 'Glossary', tabP: 'Practice', primary: 'Main language', secondary: 'Second language', none: 'None',
       lname: { zh: 'Chinese', ja: 'Japanese', ko: 'Korean', en: 'English' }, code: { zh: 'ZH', ja: 'JA', ko: 'KO', en: 'EN' },
       subtitle: 'Go terms in Chinese, Japanese, Korean and English, each with pinyin or romanization and a play button. Two parts: core terms that exist in all four languages, and common Chinese Go expressions with English renderings.',
       stats: (a, c, z, f, n) => `<span><b>${a}</b> entries</span><span><b>${c}</b> core terms</span><span><b>${z}</b> Chinese expressions</span><span><b>${f}</b> in all four languages</span><span><b>${n}</b> English renderings coined here</span>`,
@@ -374,7 +478,6 @@ footer a { color: var(--accent); }
     document.documentElement.lang = LANGS[P].html;
     document.title = T[P].title;
     $('#title').innerHTML = dual(esc(tp('title')), esc(ts('title')));
-    $('#practiceLink').textContent = tp('practice');
     $('#lblP').textContent = tp('primary'); $('#lblS').textContent = tp('secondary');
     $('#selP').innerHTML = ORDER.map(k => `<option value="${k}" ${k === P ? 'selected' : ''}>${T[P].lname[k]}</option>`).join('');
     $('#selS').innerHTML = [`<option value="none" ${S === 'none' ? 'selected' : ''}>${tp('none')}</option>`, ...ORDER.filter(k => k !== P).map(k => `<option value="${k}" ${k === S ? 'selected' : ''}>${T[P].lname[k]}</option>`)].join('');
@@ -463,25 +566,333 @@ footer a { color: var(--accent); }
     $('#cards').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">${esc(tp('empty'))}</div>`;
   }
 
-  function renderAll() { renderChrome(); renderGroups(); renderCats(); render(); }
+  let VIEW = location.hash === '#practice' ? 'practice' : 'glossary';
+  function renderTabs() {
+    const tab = (v, k, href) => `<a class="tab" href="${href}" data-view="${v}" ${VIEW === v ? 'aria-current="page"' : ''}>${esc(tp(k))}${S !== 'none' ? `<span class="sub2" lang="${LANGS[S].html}">${esc(ts(k))}</span>` : ''}</a>`;
+    $('#tabs').innerHTML = tab('glossary', 'tabG', '#') + tab('practice', 'tabP', '#practice');
+    $('#glossary').hidden = VIEW !== 'glossary';
+    $('#practice').hidden = VIEW !== 'practice';
+    $('#stats').hidden = $('#legend').hidden = VIEW !== 'glossary';
+    if (VIEW === 'practice') PRACTICE.show();
+  }
+  window.addEventListener('hashchange', () => { VIEW = location.hash === '#practice' ? 'practice' : 'glossary'; stopAll(); renderTabs(); });
+  function renderAll() { renderChrome(); renderTabs(); renderGroups(); renderCats(); render(); }
 
   $('#selP').addEventListener('change', ev => {
     P = ev.target.value; if (S === P) S = P === 'en' ? 'zh' : 'en';
-    store.set('gg.p', P); store.set('gg.s', S); stopAll(); renderAll();
+    store.set('gg.p', P); store.set('gg.s', S); stopAll(); PRACTICE.setUI(P); renderAll();
   });
   $('#selS').addEventListener('change', ev => { S = ev.target.value; store.set('gg.s', S); renderAll(); });
 
   document.addEventListener('click', ev => {
     const g = ev.target.closest('[data-g]'); if (g) { state.g = g.dataset.g; renderGroups(); renderCats(); render(); return; }
     const c = ev.target.closest('[data-c]'); if (c) { state.cat = c.dataset.c; renderCats(); render(); return; }
-    const cardEl = ev.target.closest('.card'); if (!cardEl) return;
+    const cardEl = ev.target.closest('#glossary .card'); if (!cardEl) return;
     const e = DATA[+cardEl.dataset.id];
     if (ev.target.closest('[data-all]')) { speakAll(e, cardEl); return; }
     const sp = ev.target.closest('.sp'); if (sp) { stopAll(); speakOne(e, sp.dataset.k, sp); }
   });
   let t; $('#q').addEventListener('input', ev => { clearTimeout(t); t = setTimeout(() => { state.q = ev.target.value; render(); }, 120); });
 
-  if (window.speechSynthesis) { speechSynthesis.onvoiceschanged = pickVoices; setTimeout(pickVoices, 600); }
+  const PRACTICE = (() => {
+        const LC = { zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', en: 'en-US' };
+  const HL = { zh: 'zh-CN', ja: 'ja', ko: 'ko', en: 'en' };
+
+  const T = {
+    zh: { title: '围棋术语练习', back: '← 返回术语库', ui: '界面语言', from: '题目语言', to: '答案语言', mode: '练习方式',
+      modes: { mc: '四选一', fc: '闪卡（自评）' }, group: '范围', cat: '分类', n: '每轮题数', start: '开始练习', restart: '重新开始',
+      g: { all: '全部', core: '核心术语', zh: '中文常用表达' }, all: '全部',
+      rom: '显示读音', auto: '自动朗读题目', wrong: '只练错题', pool: (n, m) => `可出题 ${n} 个，其中已掌握 ${m} 个`, poolNone: '这个组合下没有可出的题。换一个语言方向或分类试试。',
+      ask: l => `选出对应的${l}`, askFc: l => `先想一想${l}怎么说，再翻开`, reveal: '翻开答案', know: '记住了', forgot: '没记住', next: '下一题',
+      right: '答对了', wrongV: '答错了，正确答案：', keys: '键盘：1–4 选择，Enter 下一题，空格朗读', keysFc: '键盘：空格翻开，1 没记住，2 记住了',
+      q: (i, n) => `第 ${i} / ${n} 题`, done: '本轮结束', again: '再来一轮', redo: '只练这轮错题', wl: '这轮做错的', perfect: '全部答对！',
+      mastery: '掌握程度（当前方向）', mM: '已掌握', mL: '学习中', mN: '未学', reset: '清除进度', resetQ: '再点一次确认清除',
+      lname: { zh: '中文', ja: '日语', ko: '韩语', en: '英语' },
+      tips: ['<b>间隔重复</b>：答对的词出现得越来越少，答错的词会很快再出现。每天练一轮，比一次练很久更有效。',
+        '<b>双向练习</b>：先练“外语 → 中文”（认得），再练“中文 → 外语”（说得出）。',
+        '<b>出声跟读</b>：开着自动朗读，每题都跟着念一遍。日语和韩语的读音要靠耳朵记。',
+        '<b>按分类学</b>：先学“基础”“着法”“死活”，下棋、复盘时最常用到。',
+        '<b>放回棋盘上用</b>：复盘或看棋谱解说时，试着用日语或韩语说出每一手的名字。'] },
+    ja: { title: '囲碁用語トレーニング', back: '← 用語集に戻る', ui: '表示言語', from: '出題言語', to: '解答言語', mode: '形式',
+      modes: { mc: '四択', fc: 'フラッシュカード（自己採点）' }, group: '範囲', cat: '分類', n: '1回の問題数', start: '開始', restart: 'やり直す',
+      g: { all: 'すべて', core: '基本用語', zh: '中国語の常用表現' }, all: 'すべて',
+      rom: '読みを表示', auto: '問題を自動で読み上げ', wrong: '間違えた語だけ', pool: (n, m) => `出題可能 ${n} 語（習得済み ${m} 語）`, poolNone: 'この組み合わせでは出題できる語がありません。言語や分類を変えてください。',
+      ask: l => `対応する${l}を選んでください`, askFc: l => `${l}で何と言うか考えてから、めくってください`, reveal: '答えを見る', know: '覚えていた', forgot: '忘れていた', next: '次へ',
+      right: '正解', wrongV: '不正解。正解：', keys: 'キー：1–4 で選択、Enter で次へ、スペースで読み上げ', keysFc: 'キー：スペースでめくる、1 忘れていた、2 覚えていた',
+      q: (i, n) => `${i} / ${n} 問目`, done: '終了', again: 'もう1回', redo: '間違えた問題だけ', wl: '間違えた語', perfect: '全問正解！',
+      mastery: '習得度（この方向）', mM: '習得済み', mL: '学習中', mN: '未学習', reset: '記録を消去', resetQ: 'もう一度押すと消去',
+      lname: { zh: '中国語', ja: '日本語', ko: '韓国語', en: '英語' },
+      tips: ['<b>間隔反復</b>：正解した語は出題が減り、間違えた語はすぐにまた出ます。毎日少しずつが効果的です。',
+        '<b>両方向で練習</b>：まず「外国語→母語」で認識、次に「母語→外国語」で言えるように。',
+        '<b>声に出す</b>：自動読み上げをオンにして、毎問声に出してまねましょう。',
+        '<b>分類ごとに</b>：「基本」「着手」「死活」から始めると、対局や検討ですぐ使えます。',
+        '<b>盤上で使う</b>：検討や解説を見るとき、各手の名前を別の言語で言ってみましょう。'] },
+    ko: { title: '바둑 용어 연습', back: '← 용어 사전으로', ui: '화면 언어', from: '문제 언어', to: '답 언어', mode: '방식',
+      modes: { mc: '사지선다', fc: '플래시카드(자가 채점)' }, group: '범위', cat: '분류', n: '한 번에 문제 수', start: '시작', restart: '다시 시작',
+      g: { all: '전체', core: '핵심 용어', zh: '중국어 상용 표현' }, all: '전체',
+      rom: '발음 표시', auto: '문제 자동 읽기', wrong: '틀린 것만', pool: (n, m) => `출제 가능 ${n}개 (익힌 것 ${m}개)`, poolNone: '이 조합으로는 낼 문제가 없습니다. 언어나 분류를 바꿔 보세요.',
+      ask: l => `알맞은 ${l}를 고르세요`, askFc: l => `${l}로 뭐라고 하는지 떠올린 뒤 뒤집으세요`, reveal: '답 보기', know: '알았다', forgot: '몰랐다', next: '다음',
+      right: '정답', wrongV: '오답. 정답: ', keys: '키: 1–4 선택, Enter 다음, 스페이스 읽기', keysFc: '키: 스페이스 뒤집기, 1 몰랐다, 2 알았다',
+      q: (i, n) => `${i} / ${n}번`, done: '끝', again: '한 번 더', redo: '틀린 문제만', wl: '틀린 용어', perfect: '모두 정답!',
+      mastery: '숙달도(현재 방향)', mM: '익힘', mL: '학습 중', mN: '안 배움', reset: '기록 지우기', resetQ: '한 번 더 누르면 지워집니다',
+      lname: { zh: '중국어', ja: '일본어', ko: '한국어', en: '영어' },
+      tips: ['<b>간격 반복</b>: 맞힌 용어는 점점 덜 나오고, 틀린 용어는 곧 다시 나옵니다. 매일 조금씩이 효과적입니다.',
+        '<b>양방향 연습</b>: 먼저 "외국어 → 모국어"로 알아보고, 다음에 "모국어 → 외국어"로 말할 수 있게.',
+        '<b>소리 내어 따라 하기</b>: 자동 읽기를 켜고 문제마다 따라 읽으세요.',
+        '<b>분류별로</b>: "기초", "행마", "사활"부터 시작하면 대국과 복기에서 바로 씁니다.',
+        '<b>판 위에서 쓰기</b>: 복기나 해설을 볼 때 각 수의 이름을 다른 언어로 말해 보세요.'] },
+    en: { title: 'Go Term Practice', back: '← Back to glossary', ui: 'Interface', from: 'Question in', to: 'Answer in', mode: 'Mode',
+      modes: { mc: 'Multiple choice', fc: 'Flashcards (self-graded)' }, group: 'Set', cat: 'Category', n: 'Questions per round', start: 'Start', restart: 'Restart',
+      g: { all: 'All', core: 'Core terms', zh: 'Chinese expressions' }, all: 'All',
+      rom: 'Show readings', auto: 'Read question aloud', wrong: 'Missed terms only', pool: (n, m) => `${n} terms available, ${m} mastered`, poolNone: 'No terms for this combination. Try another direction or category.',
+      ask: l => `Choose the ${l} term`, askFc: l => `Recall the ${l} term, then flip`, reveal: 'Show answer', know: 'I knew it', forgot: 'I forgot', next: 'Next',
+      right: 'Correct', wrongV: 'Not quite. Answer: ', keys: 'Keys: 1–4 to choose, Enter for next, Space to play', keysFc: 'Keys: Space to flip, 1 forgot, 2 knew it',
+      q: (i, n) => `Question ${i} of ${n}`, done: 'Round complete', again: 'New round', redo: 'Redo the misses', wl: 'Missed this round', perfect: 'All correct!',
+      mastery: 'Mastery (this direction)', mM: 'Mastered', mL: 'Learning', mN: 'New', reset: 'Reset progress', resetQ: 'Click again to confirm',
+      lname: { zh: 'Chinese', ja: 'Japanese', ko: 'Korean', en: 'English' },
+      tips: ['<b>Spaced repetition</b>: terms you get right come back less often; misses come back soon. A short round every day beats one long session.',
+        '<b>Both directions</b>: first recognise (foreign → native), then produce (native → foreign).',
+        '<b>Say it aloud</b>: keep auto-play on and repeat each term out loud.',
+        '<b>By category</b>: start with Basics, Moves and Life & death, the words you use most in games and reviews.',
+        '<b>Use it on the board</b>: when reviewing a game, name each move in the language you are learning.'] },
+  };
+  const tipsTitle = { zh: '怎样记得更牢', ja: '覚えるコツ', ko: '잘 외우는 방법', en: 'How to remember them' };
+
+  const ICONP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+  const escP = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const storeP = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
+
+  const termP = (e, l) => l === 'zh' ? e.zh : l === 'ja' ? e.ja : l === 'ko' ? e.ko : e.en;
+  const romP = (e, l) => l === 'zh' ? e.py : l === 'ja' ? e.ro : l === 'ko' ? e.rr : '';
+  const catNameP = (c, l) => l === 'zh' ? c : (CATS[c] && CATS[c][l]) || c;
+
+  // ---------- settings ----------
+  const guess = () => { const l = (navigator.language || 'zh').slice(0, 2); return ORDER.includes(l) ? l : 'en'; };
+  let UI = P;
+  let FROM = storeP.get('gg.q.from') || (UI === 'en' ? 'ja' : UI);
+  let TO = storeP.get('gg.q.to') || (FROM === 'en' ? 'zh' : 'en');
+  if (!ORDER.includes(FROM)) FROM = 'zh'; if (!ORDER.includes(TO) || TO === FROM) TO = FROM === 'en' ? 'zh' : 'en';
+  let MODE = storeP.get('gg.q.mode') || 'mc';
+  const t = (k, ...a) => { const v = T[UI][k]; return typeof v === 'function' ? v(...a) : v; };
+
+  // ---------- spaced repetition (Leitner boxes 0–5, stored per direction) ----------
+  let SRS = {}; try { SRS = JSON.parse(storeP.get('gg.srs') || '{}'); } catch (_) { SRS = {}; }
+  const key = (e) => `${e.g}:${e.zh}:${FROM}>${TO}`;
+  const box = e => (SRS[key(e)] || {}).b || 0;
+  const missed = e => !!(SRS[key(e)] || {}).w;
+  function grade(e, ok) {
+    const k = key(e), r = SRS[k] || { b: 0, w: 0 };
+    r.b = ok ? Math.min(5, (r.b || 0) + 1) : 1; r.w = ok ? Math.max(0, (r.w || 0) - 1) : (r.w || 0) + 1; r.t = Date.now();
+    SRS[k] = r; storeP.set('gg.srs', JSON.stringify(SRS));
+  }
+  const WEIGHT = [3, 6, 4, 2, 1, 0.4];
+
+  function pool() {
+    const g = $('#p-group').value, c = $('#p-cat').value, onlyWrong = $('#p-optWrong').checked;
+    return DATA.filter(e => termP(e, FROM) && termP(e, TO) && termP(e, FROM) !== termP(e, TO)
+      && (g === 'all' || e.g === g) && (c === 'all' || e.cat === c) && (!onlyWrong || missed(e)));
+  }
+  function pickRound(list, n) {
+    const bag = list.map(e => ({ e, w: WEIGHT[box(e)] * (missed(e) ? 2 : 1) * (0.6 + Math.random() * 0.8) }));
+    bag.sort((a, b) => b.w - a.w);
+    return bag.slice(0, Math.min(n, bag.length)).map(x => x.e).sort(() => Math.random() - 0.5);
+  }
+  function distractors(e) {
+    const ans = termP(e, TO);
+    const seen = new Set([ans]);
+    const cand = DATA.filter(x => x !== e && termP(x, TO) && !seen.has(termP(x, TO)));
+    const same = cand.filter(x => x.cat === e.cat).sort(() => Math.random() - 0.5);
+    const rest = cand.filter(x => x.cat !== e.cat).sort(() => Math.random() - 0.5);
+    const out = [];
+    for (const x of [...same, ...rest]) { const v = termP(x, TO); if (!seen.has(v)) { seen.add(v); out.push(x); } if (out.length === 3) break; }
+    return out;
+  }
+
+  // ---------- speech ----------
+  let voicesP = {};
+  const pickVoicesP = () => {
+    const all = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (const k of ORDER) {
+      const code = LC[k].toLowerCase(), norm = v => v.lang.replace('_', '-').toLowerCase();
+      const cand = all.filter(v => norm(v).startsWith(code.slice(0, 2)));
+      const pool = cand.filter(v => norm(v) === code).length ? cand.filter(v => norm(v) === code) : cand;
+      voicesP[k] = pool.find(v => /natural|neural|premium|enhanced|google/i.test(v.name)) || pool[0] || null;
+    }
+  };
+  if (window.speechSynthesis) { pickVoicesP(); speechSynthesis.addEventListener('voiceschanged', pickVoicesP); }
+  const ttsTextP = (e, k) => k === 'zh' ? (e.tz || e.zh) : k === 'ja' ? (e.kana || e.ja || '') : k === 'ko' ? (e.ko || '') : e.en.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+  let audioElP = null;
+  function speakP(e, k) {
+    const text = ttsTextP(e, k); if (!text) return;
+    if (window.speechSynthesis) speechSynthesis.cancel(); if (audioElP) audioElP.pause();
+    const f = `${e.g}-${e.zh}-${k}.mp3`;
+    const tts = () => { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(text); u.lang = LC[k]; if (voicesP[k]) u.voice = voicesP[k]; u.rate = 0.85; speechSynthesis.speak(u); };
+    if (AUDIO.has(f)) { audioElP = new Audio(AUDIO_BASE + encodeURIComponent(f)); audioElP.play().catch(tts); } else tts();
+  }
+
+  // ---------- round state ----------
+  let round = [], idx = 0, results = [], answered = false, flipped = false, cur = null, opts = [];
+
+  function stones() {
+    return `<div class="stones" aria-hidden="true">${round.map((_, i) => `<i class="${results[i] === true ? 'ok' : results[i] === false ? 'no' : ''} ${i === idx ? 'cur' : ''}"></i>`).join('')}</div>`;
+  }
+  const showRom = () => $('#p-optRom').checked;
+  const termHtml = (e, l, cls = 't') => `<div class="${cls}" lang="${HL[l]}">${escP(termP(e, l))}</div>`;
+
+  function renderQuestion() {
+    cur = round[idx]; answered = false; flipped = false;
+    const L = T[UI].lname[TO];
+    const head = `<div class="qhead"><span>${escP(t('q', idx + 1, round.length))}</span><span>${escP(catNameP(cur.cat, UI))}</span></div>`;
+    const prompt = `<div class="prompt">${termHtml(cur, FROM)}<div class="r">${showRom() ? escP(romP(cur, FROM)) : ''}</div>
+      <div><button class="sp" data-say="${FROM}" aria-label="play">${ICONP}</button></div>
+      <div class="ask">${escP(MODE === 'mc' ? t('ask', L) : t('askFc', L))}</div></div>`;
+    let body;
+    if (MODE === 'mc') {
+      opts = [cur, ...distractors(cur)].sort(() => Math.random() - 0.5);
+      body = `<div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${i + 1}</span><span><span class="a" lang="${HL[TO]}">${escP(termP(o, TO))}</span>${showRom() && romP(o, TO) ? `<span class="ar">${escP(romP(o, TO))}</span>` : ''}</span></button>`).join('')}</div>
+        <div id="p-back"></div><div class="hint">${escP(t('keys'))}</div>`;
+    } else {
+      body = `<div class="actions" id="p-flip"><button class="btn" data-act="reveal">${escP(t('reveal'))}</button></div><div id="p-back"></div><div class="hint">${escP(t('keysFc'))}</div>`;
+    }
+    $('#p-stage').innerHTML = stones() + `<div class="q">${head}${prompt}${body}</div>`;
+    if ($('#p-optAuto').checked) setTimeout(() => speakP(cur, FROM), 150);
+  }
+
+  function backHtml(verdict) {
+    const others = ORDER.filter(l => l !== FROM && l !== TO && termP(cur, l))
+      .map(l => `<span>${escP(T[UI].lname[l])} <b lang="${HL[l]}">${escP(termP(cur, l))}</b>${romP(cur, l) ? ` <i>${escP(romP(cur, l))}</i>` : ''}</span>`).join('');
+    return `<div class="card-back">${verdict || ''}
+      <div class="ans"><div>${termHtml(cur, TO)}<div class="r">${escP(romP(cur, TO))}</div></div><button class="sp" data-say="${TO}" aria-label="play">${ICONP}</button></div>
+      <p class="def" lang="${HL[UI]}">${escP((cur.d && cur.d[UI]) || '')}</p>
+      ${others ? `<div class="others">${others}</div>` : ''}
+      <div class="actions">${MODE === 'mc' ? `<button class="btn" data-act="next">${escP(t('next'))}</button>` :
+        `<button class="btn bad" data-act="forgot">1 · ${escP(t('forgot'))}</button><button class="btn good" data-act="know">2 · ${escP(t('know'))}</button>`}</div></div>`;
+  }
+
+  function choose(i) {
+    if (answered || MODE !== 'mc') return;
+    answered = true;
+    const ok = opts[i] === cur; results[idx] = ok; grade(cur, ok);
+    document.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (opts[j] === cur) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
+    $('#p-back').innerHTML = backHtml(`<div class="verdict ${ok ? 'ok' : 'no'}">${escP(ok ? t('right') : t('wrongV') + termP(cur, TO))}</div>`);
+    document.querySelector('.stones').outerHTML = stones();
+    speakP(cur, TO);
+  }
+  function reveal() {
+    if (MODE !== 'fc' || flipped) return;
+    flipped = true; $('#p-flip').remove(); $('#p-back').innerHTML = backHtml(''); speakP(cur, TO);
+  }
+  function selfGrade(ok) {
+    if (MODE !== 'fc' || !flipped || answered) return;
+    answered = true; results[idx] = ok; grade(cur, ok); next();
+  }
+  function next() {
+    if (!answered) return;
+    idx++;
+    if (idx >= round.length) renderResult(); else renderQuestion();
+  }
+
+  function renderResult() {
+    const nOk = results.filter(Boolean).length;
+    const wrong = round.filter((_, i) => results[i] === false);
+    $('#p-stage').innerHTML = `<div class="result">${stones()}<div>${escP(t('done'))}</div>
+      <div class="score">${nOk} / ${round.length}</div>
+      ${wrong.length ? `<div class="wl"><div style="font-weight:600;border:0">${escP(t('wl'))}</div>${wrong.map(e => `<div><span lang="${HL[FROM]}">${escP(termP(e, FROM))}</span><span lang="${HL[TO]}">${escP(termP(e, TO))} <i style="color:var(--muted)">${escP(romP(e, TO))}</i></span></div>`).join('')}</div>` : `<div>${escP(t('perfect'))}</div>`}
+      <div class="actions">${wrong.length ? `<button class="btn ghost" data-act="redo">${escP(t('redo'))}</button>` : ''}<button class="btn" data-act="again">${escP(t('again'))}</button></div>
+      ${masteryHtml()}</div>`;
+    lastWrong = wrong;
+  }
+  let lastWrong = [];
+
+  function masteryHtml() {
+    const list = DATA.filter(e => termP(e, FROM) && termP(e, TO) && termP(e, FROM) !== termP(e, TO));
+    const m = list.filter(e => box(e) >= 4).length, l = list.filter(e => box(e) > 0 && box(e) < 4).length, n = list.length;
+    return `<div class="mastery"><div style="font-size:13px;color:var(--muted);text-align:left">${escP(t('mastery'))} · ${escP(T[UI].lname[FROM])} → ${escP(T[UI].lname[TO])}</div>
+      <div class="bar"><span class="m" style="width:${100 * m / n}%"></span><span class="l" style="width:${100 * l / n}%"></span></div>
+      <div class="mleg"><span><i style="background:var(--ink)"></i>${escP(t('mM'))} ${m}</span><span><i style="background:var(--accent)"></i>${escP(t('mL'))} ${l}</span><span><i style="background:var(--line)"></i>${escP(t('mN'))} ${n - m - l}</span>
+      <button class="swap" data-act="reset" style="margin-left:auto;font-size:12px">${escP(t('reset'))}</button></div></div>`;
+  }
+
+  function start(list) {
+    const p = list || pool();
+    if (!p.length) { $('#p-stage').innerHTML = `<p class="pool">${escP(t('poolNone'))}</p>`; return; }
+    round = list ? list.slice().sort(() => Math.random() - 0.5) : pickRound(p, +$('#p-n').value);
+    idx = 0; results = [];
+    renderQuestion();
+  }
+
+  // ---------- settings UI ----------
+  function renderSettings() {
+    ['from', 'to', 'mode', 'group', 'cat', 'n'].forEach(k => { const el = $('#p-l' + k[0].toUpperCase() + k.slice(1)); if (el) el.textContent = t(k); });
+    $('#p-from').innerHTML = ORDER.map(k => `<option value="${k}" ${k === FROM ? 'selected' : ''}>${T[UI].lname[k]}</option>`).join('');
+    $('#p-to').innerHTML = ORDER.filter(k => k !== FROM).map(k => `<option value="${k}" ${k === TO ? 'selected' : ''}>${T[UI].lname[k]}</option>`).join('');
+    $('#p-mode').innerHTML = ['mc', 'fc'].map(k => `<option value="${k}" ${k === MODE ? 'selected' : ''}>${T[UI].modes[k]}</option>`).join('');
+    const g = $('#p-group').value || 'all';
+    $('#p-group').innerHTML = ['all', 'core', 'zh'].map(k => `<option value="${k}" ${k === g ? 'selected' : ''}>${T[UI].g[k]}</option>`).join('');
+    renderCats();
+    $('#p-start').textContent = t('start');
+    $('#p-tRom').textContent = t('rom'); $('#p-tAuto').textContent = t('auto'); $('#p-tWrong').textContent = t('wrong');
+    $('#p-tips').innerHTML = `<b>${escP(tipsTitle[UI])}</b><ol>${T[UI].tips.map(x => `<li>${x}</li>`).join('')}</ol>`;
+    updatePool();
+  }
+  function renderCats() {
+    const g = $('#p-group').value || 'all', c = $('#p-cat').value || 'all';
+    const cats = [...new Set(DATA.filter(e => g === 'all' || e.g === g).map(e => e.cat))];
+    $('#p-cat').innerHTML = `<option value="all">${escP(t('all'))}</option>` + cats.map(x => `<option value="${escP(x)}" ${x === c ? 'selected' : ''}>${escP(catNameP(x, UI))}</option>`).join('');
+  }
+  function updatePool() {
+    const p = pool();
+    $('#p-pool').textContent = p.length ? t('pool', p.length, p.filter(e => box(e) >= 4).length) : t('poolNone');
+    $('#p-start').disabled = !p.length;
+  }
+
+  $('#p-from').addEventListener('change', e => { FROM = e.target.value; if (TO === FROM) TO = ORDER.find(k => k !== FROM); storeP.set('gg.q.from', FROM); storeP.set('gg.q.to', TO); renderSettings(); });
+  $('#p-to').addEventListener('change', e => { TO = e.target.value; storeP.set('gg.q.to', TO); updatePool(); });
+  $('#p-swap').addEventListener('click', () => { [FROM, TO] = [TO, FROM]; storeP.set('gg.q.from', FROM); storeP.set('gg.q.to', TO); renderSettings(); });
+  $('#p-mode').addEventListener('change', e => { MODE = e.target.value; storeP.set('gg.q.mode', MODE); });
+  $('#p-group').addEventListener('change', () => { renderCats(); updatePool(); });
+  ['#p-cat', '#p-optWrong'].forEach(s => $(s).addEventListener('change', updatePool));
+  $('#p-start').addEventListener('click', () => start());
+
+  let resetArmed = false;
+  $('#practice').addEventListener('click', ev => {
+    const o = ev.target.closest('.opt'); if (o) { choose(+o.dataset.i); return; }
+    const s = ev.target.closest('[data-say]'); if (s) { speakP(cur, s.dataset.say); return; }
+    const a = ev.target.closest('[data-act]'); if (!a) return;
+    const act = a.dataset.act;
+    if (act === 'next') next();
+    else if (act === 'reveal') reveal();
+    else if (act === 'know') selfGrade(true);
+    else if (act === 'forgot') selfGrade(false);
+    else if (act === 'again') start();
+    else if (act === 'redo') start(lastWrong);
+    else if (act === 'reset') {
+      if (!resetArmed) { resetArmed = true; a.textContent = t('resetQ'); setTimeout(() => { resetArmed = false; a.textContent = t('reset'); }, 3000); return; }
+      Object.keys(SRS).filter(k => k.endsWith(`:${FROM}>${TO}`)).forEach(k => delete SRS[k]); storeP.set('gg.srs', JSON.stringify(SRS));
+      renderResult(); updatePool();
+    }
+  });
+  document.addEventListener('keydown', ev => {
+    if (VIEW !== 'practice' || !cur || ['SELECT', 'INPUT'].includes(document.activeElement.tagName) || idx >= round.length) return;
+    if (MODE === 'mc') {
+      if (/^[1-4]$/.test(ev.key) && !answered) { ev.preventDefault(); choose(+ev.key - 1); }
+      else if (ev.key === 'Enter' && answered) { ev.preventDefault(); next(); }
+      else if (ev.key === ' ') { ev.preventDefault(); speakP(cur, answered ? TO : FROM); }
+    } else {
+      if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); if (!flipped) reveal(); else speakP(cur, TO); }
+      else if (flipped && ev.key === '1') selfGrade(false);
+      else if (flipped && ev.key === '2') selfGrade(true);
+    }
+  });
+
+  let started = false;
+  return {
+    setUI(l) { UI = l; renderSettings(); if (started && round.length && idx < round.length) renderQuestion(); else if (started && round.length) renderResult(); },
+    show() { if (!started) { started = true; renderSettings(); start(); } else updatePool(); },
+  };
+  })();
+
+  if (window.speechSynthesis) { speechSynthesis.addEventListener('voiceschanged', pickVoices); setTimeout(pickVoices, 600); }
   renderAll(); pickVoices();
 })();
 </script>
