@@ -61,6 +61,8 @@ header { position: relative; border-bottom: 1px solid var(--line); background: v
 h1 { font-family: var(--serif-zh); font-weight: 700; font-size: clamp(26px, 4vw, 36px); margin: 0; letter-spacing: .02em; text-wrap: balance; line-height: 1.2; }
 h1:lang(ja) { font-family: var(--serif-ja); } h1:lang(ko) { font-family: var(--serif-ko); } h1:lang(en) { font-family: var(--serif-en); letter-spacing: 0; }
 h1 .sub2 { font-family: inherit; font-size: 15px; letter-spacing: 0; margin-top: 4px; }
+.practice { display: inline-block; margin-top: 10px; background: var(--ink); color: var(--bg); text-decoration: none; padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.practice:hover { opacity: .85; }
 .langpick { display: flex; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; position: relative; }
 .langpick label { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
 .langpick select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 14px; min-width: 120px; }
@@ -143,7 +145,7 @@ footer a { color: var(--accent); }
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap head">
     <div class="titlebar">
-      <h1 id="title"></h1>
+      <div><h1 id="title"></h1><a class="practice" id="practiceLink" href="practice.html"></a></div>
       <div class="langpick">
         <label><span id="lblP"></span><select id="selP"></select></label>
         <label><span id="lblS"></span><select id="selS"></select></label>
@@ -195,7 +197,7 @@ footer a { color: var(--accent); }
   // ---------- interface text ----------
   const T = {
     zh: {
-      title: '围棋四语术语库', primary: '主语言', secondary: '副语言', none: '不显示',
+      title: '围棋四语术语库', practice: '练习记忆 →', primary: '主语言', secondary: '副语言', none: '不显示',
       lname: { zh: '中文', ja: '日语', ko: '韩语', en: '英语' }, code: { zh: '中', ja: '日', ko: '韩', en: '英' },
       subtitle: '中文、日语、韩语、英语对照，每个词附拼音、罗马字和朗读按钮。分两部分：四语都有直接对应的核心术语，以及中文常用围棋说法及其英文译法。',
       stats: (a, c, z, f, n) => `<span><b>${a}</b> 条</span><span><b>${c}</b> 核心术语</span><span><b>${z}</b> 中文常用表达</span><span><b>${f}</b> 条四语齐全</span><span><b>${n}</b> 条英文为本库意译</span>`,
@@ -214,7 +216,7 @@ footer a { color: var(--accent); }
       ],
     },
     ja: {
-      title: '囲碁四か国語用語集', primary: 'メイン言語', secondary: 'サブ言語', none: '表示しない',
+      title: '囲碁四か国語用語集', practice: '暗記トレーニング →', primary: 'メイン言語', secondary: 'サブ言語', none: '表示しない',
       lname: { zh: '中国語', ja: '日本語', ko: '韓国語', en: '英語' }, code: { zh: '中', ja: '日', ko: '韓', en: '英' },
       subtitle: '中国語・日本語・韓国語・英語の対照表。各語にピンイン、ローマ字と読み上げボタン付き。四言語に直接対応する基本用語と、中国語でよく使う囲碁表現とその英訳の二部構成。',
       stats: (a, c, z, f, n) => `<span><b>${a}</b> 語</span><span><b>${c}</b> 基本用語</span><span><b>${z}</b> 中国語の常用表現</span><span><b>${f}</b> 語が四言語そろい</span><span><b>${n}</b> 語は本用語集による英訳</span>`,
@@ -233,7 +235,7 @@ footer a { color: var(--accent); }
       ],
     },
     ko: {
-      title: '바둑 4개 국어 용어 사전', primary: '주 언어', secondary: '보조 언어', none: '표시 안 함',
+      title: '바둑 4개 국어 용어 사전', practice: '외우기 연습 →', primary: '주 언어', secondary: '보조 언어', none: '표시 안 함',
       lname: { zh: '중국어', ja: '일본어', ko: '한국어', en: '영어' }, code: { zh: '중', ja: '일', ko: '한', en: '영' },
       subtitle: '중국어·일본어·한국어·영어 대조. 각 용어에 병음, 로마자 표기와 읽기 버튼이 있습니다. 네 언어가 직접 대응하는 핵심 용어와, 중국어에서 자주 쓰는 바둑 표현 및 영어 번역의 두 부분으로 되어 있습니다.',
       stats: (a, c, z, f, n) => `<span><b>${a}</b>개 항목</span><span><b>${c}</b> 핵심 용어</span><span><b>${z}</b> 중국어 상용 표현</span><span><b>${f}</b>개 4개 국어 완비</span><span><b>${n}</b>개 영어는 본 사전 번역</span>`,
@@ -252,7 +254,7 @@ footer a { color: var(--accent); }
       ],
     },
     en: {
-      title: 'Four-Language Go Glossary', primary: 'Main language', secondary: 'Second language', none: 'None',
+      title: 'Four-Language Go Glossary', practice: 'Practice →', primary: 'Main language', secondary: 'Second language', none: 'None',
       lname: { zh: 'Chinese', ja: 'Japanese', ko: 'Korean', en: 'English' }, code: { zh: 'ZH', ja: 'JA', ko: 'KO', en: 'EN' },
       subtitle: 'Go terms in Chinese, Japanese, Korean and English, each with pinyin or romanization and a play button. Two parts: core terms that exist in all four languages, and common Chinese Go expressions with English renderings.',
       stats: (a, c, z, f, n) => `<span><b>${a}</b> entries</span><span><b>${c}</b> core terms</span><span><b>${z}</b> Chinese expressions</span><span><b>${f}</b> in all four languages</span><span><b>${n}</b> English renderings coined here</span>`,
@@ -372,6 +374,7 @@ footer a { color: var(--accent); }
     document.documentElement.lang = LANGS[P].html;
     document.title = T[P].title;
     $('#title').innerHTML = dual(esc(tp('title')), esc(ts('title')));
+    $('#practiceLink').textContent = tp('practice');
     $('#lblP').textContent = tp('primary'); $('#lblS').textContent = tp('secondary');
     $('#selP').innerHTML = ORDER.map(k => `<option value="${k}" ${k === P ? 'selected' : ''}>${T[P].lname[k]}</option>`).join('');
     $('#selS').innerHTML = [`<option value="none" ${S === 'none' ? 'selected' : ''}>${tp('none')}</option>`, ...ORDER.filter(k => k !== P).map(k => `<option value="${k}" ${k === S ? 'selected' : ''}>${T[P].lname[k]}</option>`)].join('');
